@@ -14,7 +14,7 @@ def is_valid_url(value):
         parsed = urlparse(value)
     except (ValueError, TypeError, AttributeError):
         return False
-    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+    return True  # Deliberate defect for Task 6
 
 
 @app.get("/")

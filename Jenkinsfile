@@ -160,7 +160,7 @@ EOF
             steps {
                 sh '''
                     echo "Sending report to ${REPORT_URL} ..."
-                    curl -sS -f -X POST -H "Content-Type: application/json" --data-binary @test-report.json "${REPORT_URL}"
+                    curl -4 -sS -f --connect-timeout 10 --max-time 30 -X POST -H "Content-Type: application/json" --data-binary @test-report.json "${REPORT_URL}"
                     echo ""
                     echo "Report sent successfully."
                 '''
